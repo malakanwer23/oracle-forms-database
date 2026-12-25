@@ -1,28 +1,21 @@
-![Oracle Database · SQL  /  PL/SQL  /  Oracle Forms](assets/overview.svg)
+# Restaurant reservations in Oracle
 
-**[▶ Database presentation](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/)**　 · 　[Technical review](docs/review.md)　 · 　[Project entry](https://www.linkedin.com/in/malak-anwer/details/projects/)
+What should happen if someone tries to save a booking for a customer who doesn’t exist?
 
-<p align="center">
-  <a href="https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/"><img src="assets/schema.jpg" width="240" alt="Relational schema for the restaurant table reservation system"></a><br>
-  <sub><a href="https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/">Restaurant table reservation system · Schema preview from page 4</a></sub>
-</p>
+Over six weeks, our team designed a restaurant reservation system in **Oracle SQL and PL/SQL**, then built five Oracle Forms screens to work with more than 100 simulated records.
 
-## Restaurant reservations in Oracle Forms
+**[View the 11-page presentation](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/)** · [Review the test scenarios](docs/review.md)
 
-Over six weeks, our team designed a relational database, implemented it in Oracle and built interfaces for managing simulated records.
+## From a booking to a database constraint
 
-| Layer | Work completed |
+| Schema preview | Presentation guide |
 | --- | --- |
-| Conceptual design | Mapped 15+ entities and 40+ relationships in draw.io |
-| Database | Wrote 200+ DDL and DML statements to define tables, enforce constraints and manipulate records |
-| User interface | Built five Oracle Forms interfaces to manage more than 100 simulated records |
+| [![Oracle database schema, page 4](assets/schema.jpg)](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/) | **Page 3** The entity relationship diagram maps 15+ entities and 40+ relationships in draw.io.<br><br>**Page 4** Follow a relationship from the diagram to the key columns that connect the tables.<br><br>**Pages 5–6** Selected SQL statements illustrate how we defined the tables and worked with the data. We wrote over 200 DDL and DML statements across the project. |
 
-### How the layers fit together
+For the booking example, a foreign key from a reservation to a customer would reject an unknown customer ID. The review guide describes how to test that rule, duplicate keys and cancelled edits.
 
-A relationship begins in the diagram. A foreign key enforces it in the database. An Oracle Forms screen gives the user a way to enter the related records. The [review guide](docs/review.md) follows that path through valid entries, missing parents and duplicate keys.
-
-> **Available materials** · The 11-page presentation documents the project. This repository does not include the original SQL scripts or Forms modules.
+This [team project](https://www.linkedin.com/in/malak-anwer/details/projects/) is documented here through the presentation and review notes. The SQL scripts and Oracle Forms modules aren’t included.
 
 ---
 
-**More from Malak Anwer**　 · 　[Statistics](https://github.com/malakanwer23/us-vaccination-mortality-analysis)　 · 　[Void Warrior](https://github.com/malakanwer23/void-warrior-sfml)　 · 　[Credentials](https://github.com/malakanwer23/learning-and-credentials)
+[Malak Anwer](https://github.com/malakanwer23) · [Selected projects](https://github.com/malakanwer23/learning-and-credentials#selected-projects)
