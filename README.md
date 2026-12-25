@@ -1,9 +1,10 @@
-# Oracle database and forms
+![Oracle Database · SQL  /  PL/SQL  /  Oracle Forms](assets/overview.svg)
 
-**Oracle SQL · PL/SQL · Oracle Forms · draw.io**  
-A four-person team took a relational model from diagram to interactive data entry over six weeks.
+**[▶ Database presentation](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/)**　 · 　[Technical review](docs/review.md)　 · 　[Project entry](https://www.linkedin.com/in/malak-anwer/details/projects/)
 
-## From model to interface
+## From an ER diagram to five working forms
+
+Over six weeks, our team designed a relational database, implemented it in Oracle and built interfaces for managing simulated records.
 
 | Layer | Work completed |
 | --- | --- |
@@ -11,10 +12,12 @@ A four-person team took a relational model from diagram to interactive data entr
 | Database | Wrote 200+ DDL and DML statements to define tables, enforce constraints and manipulate records |
 | User interface | Built five Oracle Forms interfaces to manage more than 100 simulated records |
 
-The design connects three views of the same data. The ERD describes how records relate, database constraints enforce those relationships, and forms expose data entry operations to users.
+### How the layers fit together
 
-## Project materials
+A relationship begins in the diagram. A foreign key enforces it in the database. An Oracle Forms screen gives the user a way to enter the related records. The [review guide](docs/review.md) follows that path through valid entries, missing parents and duplicate keys.
 
-[Original team project description](https://www.linkedin.com/in/malak-anwer/details/projects/) · [Technical review guide](docs/review.md)
+> **Available materials** · The 11-page presentation documents the project. This repository does not include the original SQL scripts or Forms modules.
 
-This case study records the team’s reported work. The original diagram, SQL scripts and Oracle Forms modules were unavailable on the project page.
+---
+
+**More from Malak Anwer**　 · 　[Statistics](https://github.com/malakanwer23/us-vaccination-mortality-analysis)　 · 　[Void Warrior](https://github.com/malakanwer23/void-warrior-sfml)　 · 　[Credentials](https://github.com/malakanwer23/learning-and-credentials)
