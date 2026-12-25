@@ -2,7 +2,12 @@
 
 **[▶ Database presentation](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/)**　 · 　[Technical review](docs/review.md)　 · 　[Project entry](https://www.linkedin.com/in/malak-anwer/details/projects/)
 
-## From an ER diagram to five working forms
+<p align="center">
+  <a href="https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/"><img src="assets/schema.jpg" width="240" alt="Relational schema for the restaurant table reservation system"></a><br>
+  <sub><a href="https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/">Restaurant table reservation system · Schema preview from page 4</a></sub>
+</p>
+
+## Restaurant reservations in Oracle Forms
 
 Over six weeks, our team designed a relational database, implemented it in Oracle and built interfaces for managing simulated records.
 
