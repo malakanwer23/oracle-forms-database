@@ -1,16 +1,14 @@
 # Restaurant reservations in Oracle
 
-What should happen if someone tries to save a booking for a customer who doesn’t exist?
+[![Illustrative booking with customer ID 42. An existing ID passes the foreign key check. A missing ID causes rejection.](assets/booking-check.svg)](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/)
 
 Over six weeks, our team designed a restaurant reservation system in **Oracle SQL and PL/SQL**, then built five Oracle Forms screens to work with more than 100 simulated records.
 
 **[View the 11-page presentation](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/)** · [Review the test scenarios](docs/review.md)
 
-## From a booking to a database constraint
+## From diagram to SQL
 
-| Schema preview | Presentation guide |
-| --- | --- |
-| [![Oracle database schema, page 4](assets/schema.jpg)](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/) | **Page 3** The entity relationship diagram maps 15+ entities and 40+ relationships in draw.io.<br><br>**Page 4** Follow a relationship from the diagram to the key columns that connect the tables.<br><br>**Pages 5–6** Selected SQL statements illustrate how we defined the tables and worked with the data. We wrote over 200 DDL and DML statements across the project. |
+[![Presentation pages 3–6 show the entity relationship diagram, relational schema and examples from 200+ SQL statements.](assets/schema-guide.svg)](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/)
 
 For the booking example, a foreign key from a reservation to a customer would reject an unknown customer ID. The review guide describes how to test that rule, duplicate keys and cancelled edits.
 
