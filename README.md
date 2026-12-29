@@ -1,51 +1,46 @@
-# Restaurant reservations in Oracle
+# Restaurant reservations with Oracle Forms
 
-Over six weeks, our team designed a restaurant database in Oracle SQL and PL/SQL. We built five Oracle Forms screens and worked with more than 100 simulated records.
+Our four-person team built five Oracle Forms screens for a restaurant database. Over six weeks, we mapped more than 40 relationships, wrote the SQL and PL/SQL, and tested data entry with over 100 simulated records.
 
-[![Guide to pages 3–6 of the original presentation, covering the ER diagram, relational schema and SQL examples.](assets/schema-guide.svg)](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/)
+[View the project presentation](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/) · [Open the original schema](assets/schema.jpg) · [Review the design](docs/review.md)
 
-[Open the 11-page presentation](https://www.linkedin.com/feed/update/urn:li:activity:7421103539621613568/) · [Schema preview](assets/schema.jpg) · [Review guide](docs/review.md)
+The presentation shows the entity relationships on page 3, the relational schema on page 4 and SQL examples on pages 5–6. The original Oracle scripts and Forms modules are unavailable here.
 
-## Follow one reservation
+## When can two bookings overlap?
 
-The original model covers 15+ entities and 40+ relationships. This **separate teaching example** reduces it to three tables so you can trace a single booking.
+I used a separate [SQLite example](demo/schema.sql) to test one rule. Each reservation must have a unique combination of table and start time.
 
-![Booking 1 links guest 42 and table 7 at 18:00 in a simplified three-table example.](assets/booking-model.svg)
+![Table 7 accepts the first 18:00 booking, rejects another at 18:00 and accepts one at 18:15.](assets/booking-times.svg)
 
-<details>
-<summary><strong>What happens if the guest ID changes to 99?</strong></summary>
+**The 18:15 booking goes through even if the first party is still seated.** The database stores only the start time. To detect overlaps, it would need an end time or a duration and a check against existing reservations.
 
-Only guest 42 exists in the sample. A reservation for guest 99 fails the foreign key check, even when a table is free.
+### Run the example
 
-![An existing customer passes the reference check. A missing customer causes a rejection.](assets/booking-check.svg)
-
-</details>
-
-<details>
-<summary><strong>What if a second guest asks for the same table at 18:00?</strong></summary>
-
-A unique constraint on the table and start time blocks an exact duplicate. A booking at 18:15 would pass that check even if the first party was still dining. Detecting overlaps would require a duration or end time.
-
-</details>
-
-## Run the five database checks
+From the repository root, run the [five tests](demo/test_booking.py) with Python 3. They use an in-memory database and require no additional packages.
 
 ```sh
 python demo/test_booking.py
 ```
 
-The [test suite](demo/test_booking.py) creates a fresh in-memory SQLite database from [schema.sql](demo/schema.sql). It checks a successful join, a missing customer, a duplicate booking ID, a table and time collision, and a cancelled edit.
+The tests cover a valid booking, a missing customer, a duplicate booking ID, an identical time slot and a cancelled edit.
+
+<details>
+<summary>Reproduce the three attempts in SQLite</summary>
+
+Load [schema.sql](demo/schema.sql) into a fresh SQLite session. Run each statement separately so you can continue after the expected error.
 
 ```sql
-SELECT display_name, seats
+-- Booking ID, customer ID, table ID, start time
+INSERT INTO reservation VALUES (1, 42, 7, '2026-01-12 18:00');
+INSERT INTO reservation VALUES (2, 42, 7, '2026-01-12 18:00'); -- UNIQUE constraint failed
+INSERT INTO reservation VALUES (3, 42, 7, '2026-01-12 18:15');
+
+SELECT booking_id, starts_at
 FROM reservation
-JOIN customer USING (customer_id)
-JOIN dining_table USING (table_id)
-WHERE booking_id = 1;
+WHERE table_id = 7
+ORDER BY starts_at;
 ```
 
-The sample returns **Sample guest** and **4 seats**. The tests exercise this companion schema only. The original Oracle scripts and Forms modules are unavailable here.
+The query returns bookings 1 and 3.
 
----
-
-[Malak Anwer](https://github.com/malakanwer23) · [Selected projects](https://github.com/malakanwer23/learning-and-credentials#selected-projects)
+</details>
